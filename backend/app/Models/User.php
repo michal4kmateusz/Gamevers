@@ -50,10 +50,17 @@ class User extends Authenticatable
         )->withTimestamps();
     }
 
-    public function reviews():
-        \Illuminate\Database\Eloquent\Relations\HasMany
-    {
+    public function reviews(
+    ): \Illuminate\Database\Eloquent\Relations\HasMany {
         return $this->hasMany(Review::class);
+    }
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+    public function commentLikes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+    return $this->hasMany(CommentLike::class);
     }
 }
 

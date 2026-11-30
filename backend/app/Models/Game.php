@@ -68,5 +68,9 @@ class Game extends Model
     {
         return $this->hasMany(Review::class);
     }
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
 }
 

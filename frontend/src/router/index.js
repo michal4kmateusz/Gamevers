@@ -1,4 +1,3 @@
-
 import {
   createRouter,
   createWebHashHistory
@@ -14,6 +13,7 @@ import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import ProfileView from '../views/ProfileView.vue'
 
+import AdminCommentsView from '../views/admin/AdminCommentsView.vue'
 import AdminDashboardView from '../views/admin/AdminDashboardView.vue'
 import AdminGamesView from '../views/admin/AdminGamesView.vue'
 import AdminReviewsView from '../views/admin/AdminReviewsView.vue'
@@ -102,6 +102,12 @@ const routes = [
       requiresAuth: true,
       requiresAdmin: true
     }
+  },
+  {
+    path: '/admin/comments',
+    name: 'admin-comments',
+    component: AdminCommentsView,
+    meta: { title: 'Moderacja komentarzy', requiresAuth: true, requiresAdmin: true }
   },
   {
     path: '/admin/reviews',

@@ -1,10 +1,10 @@
-
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import PopularGameCard from '../components/games/PopularGameCard.vue'
 import GameReviews from '../components/games/GameReviews.vue'
+import GameComments from '../components/GameComments.vue'
 
 import {
   getGame,
@@ -252,6 +252,7 @@ async function toggleRelatedGame(relatedGame) {
 const tabs = [
   { id: 'overview', label: 'Informacje' },
   { id: 'reviews', label: 'Recenzje' },
+  { id: 'comments', label: 'Komentarze' },
   { id: 'related', label: 'Podobne gry' }
 ]
 
@@ -878,6 +879,15 @@ watch(
           :key="game.id"
           :game-id="game.id"
           @updated="refreshGameRating"
+        />
+
+        <!-- KOMENTARZE -->
+
+        <GameComments
+          v-if="activeTab === 'comments'"
+          :key="game.id"
+          :game-id="game.id"
+          :user="authStore.user"
         />
 
         <!-- PODOBNE GRY -->

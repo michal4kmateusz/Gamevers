@@ -1,4 +1,3 @@
-
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -15,8 +14,6 @@ import {
 import {
   getAdminCategoryStats
 } from '../../services/adminCategoryService'
-
-// UZYTKOWNIK
 
 import {
   getAdminUserStats
@@ -88,6 +85,13 @@ const actions = [
       'Przeglądaj opinie graczy i moderuj treści.'
   },
   {
+    path: '/admin/comments',
+    icon: '💬',
+    title: 'Moderuj komentarze',
+    description:
+      'Przeglądaj, wyszukuj i usuwaj komentarze oraz odpowiedzi użytkowników.'
+  },
+  {
     path: '/admin/categories',
     icon: '📁',
     title: 'Zarządzaj kategoriami',
@@ -106,7 +110,7 @@ const actions = [
     icon: '📊',
     title: 'Statystyki portalu',
     description:
-      'Analizuj aktywnosc graczy, oceny i popularnosc gier.'
+      'Analizuj aktywność graczy, oceny i popularność gier.'
   },
   {
     path: '/games',
@@ -179,8 +183,6 @@ async function loadCategoryStats() {
   )
 }
 
-// POBIERANIE DANYCH PANELU
-
 async function loadUserStats() {
   const data = await getAdminUserStats()
 
@@ -189,6 +191,8 @@ async function loadUserStats() {
     'total_users'
   )
 }
+
+// POBIERANIE DANYCH PANELU
 
 async function loadDashboard() {
   if (loading.value) return
