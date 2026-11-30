@@ -1703,7 +1703,7 @@ watch(
 }
 
 .not-found > strong {
-  color: #8B5CF6;
+  color: #c4b5fd;
   font-size: 100px;
   line-height: 1;
 }

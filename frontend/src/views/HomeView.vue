@@ -748,7 +748,7 @@ const featuredBackground = computed(() => {
 }
 
 .search-input input::placeholder {
-  color: #64748B;
+  color: #a1aec2;
 }
 
 .search-input input::-webkit-search-cancel-button {

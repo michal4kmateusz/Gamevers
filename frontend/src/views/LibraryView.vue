@@ -1193,7 +1193,7 @@ function resetFilters() {
 }
 
 .search-field input::placeholder {
-  color: #64748B;
+  color: #a1aec2;
 }
 
 .sort-select {

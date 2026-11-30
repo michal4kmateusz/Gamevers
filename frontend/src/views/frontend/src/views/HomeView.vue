@@ -77,7 +77,7 @@ import { RouterLink } from 'vue-router'
 
 .hero h1 span {
   display: block;
-  color: #8B5CF6;
+  color: #c4b5fd;
 }
 
 .hero p {

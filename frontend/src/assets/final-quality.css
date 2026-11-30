@@ -59,3 +59,14 @@ textarea::placeholder {
         scroll-behavior: auto !important;
     }
 }
+
+/* WCAG - poprawka kontrastu stopki */
+.app-footer {
+    background-color: #0B0F19;
+    color: #CBD5E1;
+}
+
+.app-footer .copyright-description {
+    color: #CBD5E1 !important;
+    opacity: 1 !important;
+}

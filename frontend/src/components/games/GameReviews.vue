@@ -873,7 +873,7 @@ button:disabled {
 .empty-icon {
   display: block;
   font-size: 48px;
-  color: #8b5cf6;
+  color: #c4b5fd;
 }
 
 .pagination {

@@ -425,7 +425,7 @@ function scrollToTop() {
 }
 
 .logo-accent {
-  color: #8B5CF6;
+  color: #c4b5fd;
 }
 
 .logo-dot {
@@ -589,7 +589,7 @@ function scrollToTop() {
 }
 
 .copyright-description {
-  color: #64748B;
+  color: #a1aec2;
 }
 
 .footer-bottom-right {

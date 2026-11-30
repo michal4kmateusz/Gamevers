@@ -515,7 +515,7 @@ onUnmounted(() => {
 }
 
 .logo span {
-  color: #8B5CF6;
+  color: #c4b5fd;
 }
 
 .logo-dot {

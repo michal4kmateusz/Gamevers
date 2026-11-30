@@ -442,7 +442,7 @@ async function handleLogin() {
 }
 
 .auth-logo span {
-  color: #8B5CF6;
+  color: #c4b5fd;
 }
 
 .auth-logo i {
@@ -537,7 +537,7 @@ async function handleLogin() {
 }
 
 .input-wrapper input::placeholder {
-  color: #64748B;
+  color: #a1aec2;
 }
 
 .password-toggle {
@@ -654,7 +654,7 @@ async function handleLogin() {
 
 .copyright {
   margin: 24px 0 0;
-  color: #64748B;
+  color: #a1aec2;
   text-align: center;
   font-size: 11px;
 }

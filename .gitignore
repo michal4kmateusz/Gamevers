@@ -126,3 +126,13 @@ $RECYCLE.BIN/
 !/frontend/public/images/games/
 
 
+
+# Generated files
+/frontend/node_modules/
+/frontend/dist/
+/backend/vendor/
+/backups/
+/gamevers-audit/
+audit-results.txt
+report.json
+*.log

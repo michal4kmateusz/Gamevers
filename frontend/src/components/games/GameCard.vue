@@ -1,5 +1,6 @@
 
 <script setup>
+import { optimizeImage } from '../../utils/optimizeImage.js'
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -52,7 +53,7 @@ const genre = computed(() =>
     >
       <img decoding="async"
         v-if="cover && !imageFailed"
-        :src="cover"
+        :src="optimizeImage(cover)"
         :alt="game.title"
         loading="lazy"
         @error="imageFailed = true"

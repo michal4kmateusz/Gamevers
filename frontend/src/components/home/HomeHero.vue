@@ -1,4 +1,5 @@
 <script setup>
+import { optimizeImage } from '../../utils/optimizeImage.js'
 import {
   ref,
   computed,
@@ -265,7 +266,7 @@ onUnmounted(() => {
     <img
       v-if="activeSlide.image"
       :key="activeSlide.id"
-      :src="activeSlide.image"
+      :src="optimizeImage(activeSlide.image)"
       class="hero-background"
       alt=""
       aria-hidden="true"
