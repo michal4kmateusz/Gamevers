@@ -136,3 +136,15 @@ $RECYCLE.BIN/
 audit-results.txt
 report.json
 *.log
+
+# Production and security
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+/frontend/dist/
+/backups/
+*.sql
+*.log
+/frontend/public/images/steam/
