@@ -1,0 +1,12 @@
+# Gamevers
+
+> Polski portal gamingowy z katalogiem gier, ocenami i recenzjami.
+
+Gamevers umożliwia odkrywanie gier, przeglądanie
+kategorii i tworzenie osobistej biblioteki.
+
+## Publiczne zasoby
+
+- [Strona główna](/): Polecane i popularne gry.
+- [Katalog gier](/games): Wyszukiwanie i filtrowanie gier.
+- [API katalogu](/api/games): Publiczne dane katalogu.

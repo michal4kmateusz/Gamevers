@@ -50,7 +50,7 @@ const genre = computed(() =>
       }"
       class="cover"
     >
-      <img
+      <img decoding="async"
         v-if="cover && !imageFailed"
         :src="cover"
         :alt="game.title"

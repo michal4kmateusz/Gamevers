@@ -1,4 +1,3 @@
-
 <script setup>
 import {
   ref,
@@ -24,8 +23,12 @@ const libraryStore = useLibraryStore()
 /* POLECANE GRY */
 
 const slides = ref([])
+const loading = ref(true)
+const loadError = ref(false)
 
 async function loadSlides() {
+  loading.value = true
+  loadError.value = false
   try {
     const response = await getGames({
       featured: 1,
@@ -47,13 +50,16 @@ async function loadSlides() {
     activeIndex.value = 0
   } catch {
     slides.value = []
+    loadError.value = true
+  } finally {
+    loading.value = false
   }
 }
 
 /* STAN SLAJDERA */
 
 const activeIndex = ref(0)
-const paused = ref(false)
+const paused = ref(true)
 const hovered = ref(false)
 const focused = ref(false)
 
@@ -193,9 +199,7 @@ watch(activeIndex, () => {
 onMounted(() => {
   loadSlides()
 
-  paused.value = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
+  paused.value = true
 
   timer = window.setInterval(() => {
     if (
@@ -222,6 +226,31 @@ onUnmounted(() => {
 
 <template>
   <section
+    v-if="!activeSlide"
+    class="home-hero hero-placeholder"
+    aria-label="Polecane gry"
+    :aria-busy="loading"
+  >
+    <div class="placeholder-content">
+      <p role="status">
+        {{ loading
+          ? 'Ładowanie polecanych gier…'
+          : loadError
+            ? 'Nie udało się pobrać polecanych gier.'
+            : 'Brak polecanych gier.' }}
+      </p>
+      <button
+        v-if="loadError"
+        type="button"
+        class="primary-button"
+        @click="loadSlides"
+      >
+        Spróbuj ponownie
+      </button>
+    </div>
+  </section>
+
+  <section
     class="home-hero"
     v-if="activeSlide"
     aria-label="Polecane gry"
@@ -233,18 +262,17 @@ onUnmounted(() => {
 
     <!-- GRAFIKA -->
 
-    <Transition name="hero-fade">
-
-      <div
-        :key="activeSlide.id"
-        class="hero-background"
-        :style="{
-          backgroundImage: `url('${activeSlide.image}')`
-        }"
-        aria-hidden="true"
-      ></div>
-
-    </Transition>
+    <img
+      v-if="activeSlide.image"
+      :key="activeSlide.id"
+      :src="activeSlide.image"
+      class="hero-background"
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      :fetchpriority="activeIndex === 0 ? 'high' : 'auto'"
+      decoding="async"
+    />
 
     <div class="hero-overlay"></div>
 
@@ -262,7 +290,7 @@ onUnmounted(() => {
 
       <Transition
         name="content-fade"
-        mode="out-in"
+        
       >
 
         <div
@@ -1082,6 +1110,142 @@ a:focus-visible {
     transition: none !important;
   }
 
+}
+
+
+/* Stabilny rozmiar slidera */
+.home-hero { box-sizing: border-box; height: 520px; min-height: 0; align-items: stretch; }
+.hero-content { box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 24px; min-height: 0; }
+.hero-badge { align-self: flex-start; flex-shrink: 0; margin-bottom: 16px; }
+.slide-content { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; overflow-wrap: anywhere; }
+.hero-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.hero-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hero-controls { flex-shrink: 0; margin-top: auto; padding-top: 12px; }
+.hero-notification { position: absolute; z-index: 2; bottom: 62px; left: 24px; right: 24px; margin: 0; }
+@media (max-width: 900px) { .home-hero { height: 500px; } }
+@media (max-width: 600px) {
+  .home-hero { display: flex; height: 650px; }
+  .hero-content { padding-top: 195px; padding-bottom: 18px; }
+  .hero-notification { left: 14px; right: 14px; bottom: 56px; }
+  .hero-description { -webkit-line-clamp: 3; }
+}
+
+
+/* FINAL ACCESSIBILITY AND PERFORMANCE */
+
+.home-hero {
+  height: auto;
+  min-height: 520px;
+  overflow: visible;
+  align-items: stretch;
+}
+
+.hero-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.hero-overlay {
+  border-radius: inherit;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.slide-content {
+  overflow: visible;
+  min-height: 300px;
+}
+
+.hero-title,
+.hero-description {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.hero-placeholder {
+  display: grid;
+  place-items: center;
+}
+
+.placeholder-content {
+  padding: 24px;
+  text-align: center;
+}
+
+.primary-button {
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+.primary-button:hover {
+  background: #6D28D9;
+}
+
+.secondary-button {
+  border-color: #718096;
+}
+
+.indicator,
+.indicator.active {
+  width: 28px;
+  min-height: 28px;
+  transition: none;
+}
+
+.indicator.active::after {
+  background: #C4B5FD;
+}
+
+.hero-controls {
+  flex-wrap: wrap;
+}
+
+.hero-notification {
+  position: static;
+  margin-top: 12px;
+}
+
+.content-fade-enter-active,
+.content-fade-leave-active {
+  transition: none;
+}
+
+.hero-caption {
+  background: #111827;
+  padding: 4px 8px;
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    height: auto;
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    height: auto;
+    min-height: 650px;
+  }
+
+  .hero-background {
+    height: 250px;
+  }
+
+  .hero-content {
+    padding-top: 250px;
+  }
+
+  .hero-controls {
+    justify-content: center;
+  }
 }
 
 </style>

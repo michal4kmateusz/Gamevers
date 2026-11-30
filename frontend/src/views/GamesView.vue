@@ -1,5 +1,5 @@
-
 <script setup>
+import GameSkeleton from '../components/games/GameSkeleton.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import GameCard from '../components/games/GameCard.vue'
@@ -152,9 +152,8 @@ onMounted(loadGames)
         </select>
       </div>
 
-      <section v-if="loading" class="empty-state">
-        <div class="spinner"></div>
-        <h2>Wczytywanie gier...</h2>
+      <section v-if="loading" class="games-grid" role="status" aria-label="Ładowanie katalogu gier">
+        <GameSkeleton v-for="n in 8" :key="n" />
       </section>
 
       <section v-else-if="error" class="empty-state">

@@ -1,0 +1,52 @@
+/* Stabilność układu i ograniczenie CLS */
+
+.home-hero {
+    min-height: 460px;
+}
+
+.game-card,
+.popular-game-card {
+    min-width: 0;
+}
+
+.game-card img,
+.popular-game-card img {
+    display: block;
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    .home-hero {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-hero {
+        min-height: 520px;
+    }
+}
+
+/* Optymalizacja animacji kart */
+.game-card,
+.popular-game-card {
+    transition-property: transform, opacity;
+    transition-duration: 180ms;
+}
+
+/* Ograniczenie kosztownych animacji na telefonach */
+@media (pointer: coarse) {
+    .game-card:hover,
+    .popular-game-card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .popular-game-card,
+    .home-hero {
+        transition: none !important;
+        animation: none !important;
+    }
+}

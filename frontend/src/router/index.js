@@ -1,26 +1,24 @@
 import {
   createRouter,
-  createWebHashHistory
+  createWebHistory
 } from 'vue-router'
 
 import { useAuthStore } from '../stores/authStore'
 
-import HomeView from '../views/HomeView.vue'
-import GamesView from '../views/GamesView.vue'
-import GameDetailsView from '../views/GameDetailsView.vue'
-import LibraryView from '../views/LibraryView.vue'
-import LoginView from '../views/LoginView.vue'
-import RegisterView from '../views/RegisterView.vue'
-import ProfileView from '../views/ProfileView.vue'
-
-import AdminCommentsView from '../views/admin/AdminCommentsView.vue'
-import AdminDashboardView from '../views/admin/AdminDashboardView.vue'
-import AdminGamesView from '../views/admin/AdminGamesView.vue'
-import AdminReviewsView from '../views/admin/AdminReviewsView.vue'
-import AdminCategoriesView from '../views/admin/AdminCategoriesView.vue'
-import AdminUsersView from '../views/admin/AdminUsersView.vue'
-import AdminAnalyticsView from '../views/admin/AdminAnalyticsView.vue'
-
+const HomeView = () => import('../views/HomeView.vue')
+const GamesView = () => import('../views/GamesView.vue')
+const GameDetailsView = () => import('../views/GameDetailsView.vue')
+const LibraryView = () => import('../views/LibraryView.vue')
+const LoginView = () => import('../views/LoginView.vue')
+const RegisterView = () => import('../views/RegisterView.vue')
+const ProfileView = () => import('../views/ProfileView.vue')
+const AdminCommentsView = () => import('../views/admin/AdminCommentsView.vue')
+const AdminDashboardView = () => import('../views/admin/AdminDashboardView.vue')
+const AdminGamesView = () => import('../views/admin/AdminGamesView.vue')
+const AdminReviewsView = () => import('../views/admin/AdminReviewsView.vue')
+const AdminCategoriesView = () => import('../views/admin/AdminCategoriesView.vue')
+const AdminUsersView = () => import('../views/admin/AdminUsersView.vue')
+const AdminAnalyticsView = () => import('../views/admin/AdminAnalyticsView.vue')
 const routes = [
   {
     path: '/',
@@ -156,7 +154,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHashHistory(
+  history: createWebHistory(
     import.meta.env.BASE_URL
   ),
 
@@ -219,10 +217,51 @@ router.beforeEach((to) => {
 
 // TYTUL STRONY
 
+
 router.afterEach((to) => {
-  document.title = to.meta.title
-    ? `${to.meta.title} | Gamevers`
-    : 'Gamevers — Twój świat gier'
+  const descriptions = {
+    home: 'Gamevers – odkrywaj gry, recenzje i twórz własną bibliotekę.',
+    games: 'Przeglądaj katalog gier według gatunku, popularności i ocen.',
+    login: 'Zaloguj się do swojego konta Gamevers.',
+    register: 'Utwórz konto w portalu gamingowym Gamevers.'
+  }
+
+  let title = to.meta.title || 'Portal gamingowy'
+  let description = descriptions[to.name] ||
+    'Gamevers – katalog gier i społeczność graczy.'
+
+  if (to.name === 'game-details') {
+    const gameTitle = String(to.params.slug)
+      .split('-')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ')
+
+    title = gameTitle + ' – informacje i recenzje'
+    description = `Poznaj ${gameTitle}, sprawdź informacje, oceny i recenzje graczy.`
+  }
+
+  document.title = `${title} | Gamevers`
+
+  function setMeta(attribute, name, content) {
+    let element = document.head.querySelector(
+      `meta[${attribute}="${name}"]`
+    )
+
+    if (!element) {
+      element = document.createElement('meta')
+      element.setAttribute(attribute, name)
+      document.head.appendChild(element)
+    }
+
+    element.setAttribute('content', content)
+  }
+
+  const privatePage = to.meta.requiresAuth || to.meta.guestOnly
+
+  setMeta('name', 'description', description)
+  setMeta('name', 'robots', privatePage ? 'noindex, nofollow' : 'index, follow')
+  setMeta('property', 'og:title', document.title)
+  setMeta('property', 'og:description', description)
 })
 
 export default router

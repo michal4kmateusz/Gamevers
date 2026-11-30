@@ -6,6 +6,7 @@ import router from './router'
 import { useAuthStore } from './stores/authStore'
 
 import './assets/styles/main.css'
+import './assets/styles/accessibility.css'
 
 async function initializeApp() {
   const app = createApp(App)
@@ -38,3 +39,11 @@ async function initializeApp() {
 }
 
 initializeApp()
+
+import './assets/accessibility.css'
+
+import './assets/wcag22.css'
+
+import './assets/performance.css'
+
+import './assets/final-quality.css'

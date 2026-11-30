@@ -1,0 +1,110 @@
+/* Gamevers - Accessibility */
+
+:root {
+  --text-muted: #A1AEC2;
+  --text-secondary: #B6C2D2;
+  --error: #FCA5A5;
+  --focus-color: #FDE047;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color) !important;
+  outline-offset: 4px;
+}
+
+input,
+select,
+textarea {
+  border-color: #718096;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A1AEC2;
+  opacity: 1;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  scroll-margin-top: 100px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 99999;
+  padding: 14px 20px;
+  background: #F8FAFC;
+  color: #0B0F19;
+  font-weight: 700;
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* WCAG 2.1 AA - Contrast improvements */
+
+:root {
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #A1AEC2;
+  --accent-primary: #A78BFA;
+  --accent-secondary: #22D3EE;
+  --button-primary: #7C3AED;
+  --border-accessible: #718096;
+  --error: #FCA5A5;
+  --success: #86EFAC;
+}
+
+.btn-primary {
+  background: #7C3AED !important;
+  color: #FFFFFF !important;
+}
+
+.btn-primary:hover {
+  background: #6D28D9 !important;
+}
+
+.btn-primary:active {
+  background: #5B21B6 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A1AEC2;
+  opacity: 1;
+}
+
+input,
+select,
+textarea {
+  border-color: #718096;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

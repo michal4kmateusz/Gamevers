@@ -1,5 +1,5 @@
-
 <script setup>
+import GameSkeleton from '../components/games/GameSkeleton.vue'
 import { ref, computed, onMounted } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 
@@ -287,8 +287,8 @@ const featuredBackground = computed(() => {
 
         </div>
 
-        <div v-if="gameStore.loading" class="empty-state">
-          Pobieranie gier...
+        <div v-if="gameStore.loading" class="games-grid" role="status" aria-label="Ładowanie gier">
+          <GameSkeleton v-for="n in 4" :key="n" variant="popular" />
         </div>
 
         <div v-else-if="gameStore.error" class="empty-state">

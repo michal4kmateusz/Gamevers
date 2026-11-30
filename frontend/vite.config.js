@@ -8,6 +8,12 @@ const backend = {
 }
 
 export default defineConfig({
+  build: {
+    minify: 'esbuild',
+    cssMinify: true,
+    cssCodeSplit: true,
+    sourcemap: false,
+  },
   plugins: [vue()],
 
   server: {
