@@ -32,3 +32,32 @@ img {
         scroll-behavior: auto !important;
     }
 }
+
+/* Szybkie fonty systemowe */
+:root {
+    font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Ograniczenie kosztownych przejsc */
+.game-card,
+.popular-game-card,
+.genre-card {
+    transition: transform 150ms ease,
+                opacity 150ms ease !important;
+}
+
+.skeleton,
+.skeleton-card,
+.skeleton-image,
+.skeleton-line {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .popular-game-card,
+    .genre-card {
+        transition: none !important;
+    }
+}
