@@ -47,3 +47,5 @@ import './assets/wcag22.css'
 import './assets/performance.css'
 
 import './assets/final-quality.css'
+
+import './assets/final-performance.css'
